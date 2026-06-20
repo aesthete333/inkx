@@ -1,0 +1,23 @@
+# inkx - Windows Ink-style pen daemon (systemd USER service)
+#
+# Installed to: ~/.config/systemd/user/inkx.service
+# The daemon is per-user because it must talk to your X display. This means
+# it only runs after you log in, and -- if it dies -- takes the pen with it
+# until systemd restarts it (Restart=on-failure below).
+
+[Unit]
+Description=inkx pen daemon (Windows Ink-style behavior for X11)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# Drop inkx.py somewhere on PATH (install.sh puts it in ~/.local/bin).
+ExecStart=%h/.local/bin/inkx
+# Where to find inkx.conf, if you use one:
+# ExecStart=%h/.local/bin/inkx --config %h/.config/inkx/inkx.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
